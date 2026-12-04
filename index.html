@@ -1086,7 +1086,7 @@
             title="Hacé clic para ampliar"
             class="relative w-full flex-1 bg-neutral-50/60 rounded-3xl p-2 sm:p-4 border border-neutral-200 flex items-center justify-center min-h-[560px] sm:min-h-[660px] cursor-zoom-in group/pdp overflow-hidden"
           >
-            <div id="pdp-sold-badge" class="hidden absolute top-4 left-4 z-20 px-3 py-1 bg-red-600 text-white text-xs font-black uppercase tracking-wider rounded-full shadow">
+            <div id="pdp-sold-badge" class="hidden absolute top-4 left-4 z-20 px-3 py-1 bg-brandSky text-white text-xs font-black uppercase tracking-wider rounded-full shadow">
               AGOTADO / SOLD OUT
             </div>
 
@@ -3777,7 +3777,7 @@
         <div class="flex-none w-64 sm:w-72 bg-neutral-50 rounded-2xl p-4 border border-neutral-200 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group cursor-pointer ${isSoldOut ? 'opacity-80' : ''}" onclick="openProductPage('${p.slug}')">
           <div>
             <div class="relative w-full h-52 bg-white rounded-xl overflow-hidden mb-3 flex items-center justify-center p-3">
-              <span class="absolute top-2 left-2 ${isSoldOut ? 'bg-red-600 text-white' : (p.onSale ? 'bg-red-600 text-white' : 'bg-neutral-900 text-white')} text-[9px] font-black uppercase px-2 py-0.5 rounded shadow">
+              <span class="absolute top-2 left-2 ${isSoldOut ? 'bg-brandSky text-white' : (p.onSale ? 'bg-red-600 text-white' : 'bg-neutral-900 text-white')} text-[9px] font-black uppercase px-2 py-0.5 rounded shadow">
                 ${isSoldOut ? 'AGOTADO' : (p.onSale ? `${discountPct}% OFF` : p.badge)}
               </span>
               <img src="${p.img}" alt="${p.name}" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" />
@@ -4744,7 +4744,7 @@
           >
             <div>
               <div class="relative w-full h-44 sm:h-64 lg:h-72 bg-neutral-50/70 rounded-lg sm:rounded-xl overflow-hidden mb-2 sm:mb-3 flex items-center justify-center p-2 sm:p-3">
-                <span class="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 border border-neutral-300 ${isSoldOut ? 'bg-red-600 text-white border-red-600 font-black' : (p.onSale ? 'bg-red-600 text-white border-red-600 font-black' : 'bg-white/95 text-neutral-900')} text-[8px] sm:text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 sm:px-2 rounded shadow-sm">
+                <span class="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 border border-neutral-300 ${isSoldOut ? 'bg-brandSky text-white border-brandSky font-black' : (p.onSale ? 'bg-red-600 text-white border-red-600 font-black' : 'bg-white/95 text-neutral-900')} text-[8px] sm:text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 sm:px-2 rounded shadow-sm">
                   ${isSoldOut ? 'AGOTADO' : (p.onSale ? `${discountPct}% OFF` : p.badge)}
                 </span>
 
@@ -4942,7 +4942,7 @@
         <div class="bg-neutral-50 rounded-2xl p-3 border border-neutral-200 hover:shadow-lg transition-all flex flex-col justify-between cursor-pointer ${isSoldOut ? 'opacity-80' : ''}" onclick="closeLatest15Modal(); openProductPage('${p.slug}');">
           <div>
             <div class="relative w-full h-40 bg-white rounded-xl overflow-hidden mb-2.5 flex items-center justify-center p-2">
-              <span class="absolute top-1.5 left-1.5 ${isSoldOut ? 'bg-red-600 text-white' : (p.onSale ? 'bg-red-600 text-white' : 'bg-neutral-900 text-white')} text-[8px] font-black uppercase px-1.5 py-0.5 rounded">
+              <span class="absolute top-1.5 left-1.5 ${isSoldOut ? 'bg-brandSky text-white' : (p.onSale ? 'bg-red-600 text-white' : 'bg-neutral-900 text-white')} text-[8px] font-black uppercase px-1.5 py-0.5 rounded">
                 ${isSoldOut ? 'AGOTADO' : (p.onSale ? `${discountPct}% OFF` : p.badge)}
               </span>
               <img src="${p.img}" alt="${p.name}" class="w-full h-full object-contain mix-blend-multiply hover:scale-105 transition-transform" />
