@@ -3785,13 +3785,15 @@
             <div class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-0.5">${p.brand} • ${p.category}</div>
             <h3 class="font-bold text-xs sm:text-sm text-neutral-900 line-clamp-1 mb-1">${p.name}</h3>
             <div class="text-xs text-neutral-500 font-medium mb-1">${p.size}</div>
-            <div class="text-[11px] text-neutral-400">≈ $${formatARS(calculateARS(p.price))} ARS</div>
+            ${isSoldOut ? '' : `<div class="text-[11px] text-neutral-400">≈ $${formatARS(calculateARS(p.price))} ARS</div>`}
           </div>
 
           <div class="pt-3 border-t border-neutral-200 flex items-center justify-between" onclick="event.stopPropagation()">
             <div class="flex flex-col">
+              ${isSoldOut ? `<span class="font-bold text-xs sm:text-sm text-neutral-500 tracking-tight">Precio a cotizar</span>` : `
               ${hasDiscount ? `<span class="line-through text-neutral-400 text-xs font-semibold">$${p.originalPrice} USD</span>` : ''}
               <span class="font-price font-bold text-sm sm:text-base ${p.onSale ? 'text-red-600' : 'text-neutral-950'} tracking-tight">$${p.price} USD</span>
+              `}
             </div>
             ${isSoldOut ? `
               <span class="px-3.5 py-1.5 rounded-lg bg-neutral-200 text-neutral-500 text-xs font-bold uppercase">Agotado</span>
@@ -3837,6 +3839,16 @@
       const arsPrice = calculateARS(usd);
       const usdEl = document.getElementById("pdp-price-usd");
       if (!usdEl) return;
+      const arsElSold = document.getElementById("pdp-price-ars");
+      const dolarBluePill = arsElSold ? arsElSold.nextElementSibling : null;
+      // Productos agotados: no mostrar precio, se cotiza por encargo
+      if (currentActiveProduct && currentActiveProduct.isSoldOut) {
+        usdEl.innerHTML = `<span class="text-2xl sm:text-3xl text-neutral-500">Precio a cotizar</span>`;
+        if (arsElSold) arsElSold.textContent = "Consultanos por WhatsApp para encargarlo";
+        if (dolarBluePill) dolarBluePill.classList.add("hidden");
+        return;
+      }
+      if (dolarBluePill) dolarBluePill.classList.remove("hidden");
       if (originalUsd && originalUsd > usd) {
         const pct = getDiscountPercent(originalUsd, usd);
         usdEl.innerHTML = `
@@ -4780,10 +4792,14 @@
 
             <div class="pt-1.5 sm:pt-2">
               <div class="text-[11px] sm:text-xs text-neutral-500 font-medium flex items-baseline gap-1 sm:gap-1.5 flex-wrap">
+                ${isSoldOut ? `
+                <span class="font-bold text-neutral-500 text-xs sm:text-sm tracking-tight">Precio a cotizar</span>
+                ` : `
                 <span class="hidden sm:inline">Desde</span>
                 ${hasDiscount ? `<span class="line-through text-neutral-400 text-[10px] sm:text-xs font-semibold">$${p.originalPrice}</span>` : ''}
                 <span class="font-price font-bold ${p.onSale ? 'text-red-600' : 'text-neutral-950'} text-xs sm:text-base tracking-tight">$${p.price} USD</span>
                 <span class="text-[9px] sm:text-[10px] text-neutral-400 font-price">≈ $${arsPrice} ARS</span>
+                `}
               </div>
               <div class="text-[9px] sm:text-[10px] text-neutral-400 tracking-wider pt-0.5 truncate">
                 ${sizesList || p.size}
@@ -4950,12 +4966,14 @@
             <div class="text-[10px] font-bold uppercase text-neutral-400">${p.brand} • ${p.category}</div>
             <h4 class="font-bold text-xs text-neutral-900 line-clamp-1 mb-0.5">${p.name}</h4>
             <div class="text-[11px] text-neutral-500 mb-1">${p.size}</div>
-            <div class="text-[10px] text-neutral-400">≈ $${formatARS(calculateARS(p.price))} ARS</div>
+            ${isSoldOut ? '' : `<div class="text-[10px] text-neutral-400">≈ $${formatARS(calculateARS(p.price))} ARS</div>`}
           </div>
           <div class="pt-2 border-t border-neutral-200 flex items-center justify-between" onclick="event.stopPropagation()">
             <div class="flex flex-col">
+              ${isSoldOut ? `<span class="font-bold text-[11px] sm:text-xs text-neutral-500 tracking-tight">Precio a cotizar</span>` : `
               ${hasDiscount ? `<span class="line-through text-neutral-400 text-[10px]">$${p.originalPrice}</span>` : ''}
               <span class="font-price font-bold text-xs sm:text-sm ${p.onSale ? 'text-red-600' : 'text-neutral-950'} tracking-tight">$${p.price} USD</span>
+              `}
             </div>
             ${isSoldOut ? `
               <span class="px-2.5 py-1 rounded bg-neutral-200 text-neutral-500 text-[10px] font-bold uppercase">Agotado</span>
